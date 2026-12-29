@@ -62,4 +62,10 @@ opts.on("-m MONTH"){|month| m = month.to_i}
 opts.on("-y YEAR"){|year| y = year.to_i}
 opts.parse(ARGV)
 
+if m == nil && y == nil
+  today = Date.today
+  m = today.month
+  y = today.year
+end
+
 Calendar.new(m, y)
